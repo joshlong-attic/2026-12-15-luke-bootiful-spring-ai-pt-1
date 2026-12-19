@@ -20,6 +20,8 @@ repositories {
 extra["springAiVersion"] = "2.1.0"
 
 dependencies {
+	implementation("com.jamesward:pooch-palace:0.0.4")
+	implementation("org.springaicommunity:spring-ai-agent-utils:0.14.0")
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-opentelemetry")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
@@ -27,7 +29,7 @@ dependencies {
 	implementation("org.springframework.ai:spring-ai-starter-model-ollama")
 	implementation("org.springframework.ai:spring-ai-starter-vector-store-pgvector")
 	implementation("org.springframework.ai:spring-ai-vector-store-advisor")
-	implementation("org.springframework.experimental.ai:spring-ai-agent:0.8.0")
+	implementation("org.springframework.experimental.ai:spring-ai-agent:0.8.1")
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 	implementation("org.springframework.boot:spring-boot-starter-data-jdbc")
 	runtimeOnly("org.postgresql:postgresql")

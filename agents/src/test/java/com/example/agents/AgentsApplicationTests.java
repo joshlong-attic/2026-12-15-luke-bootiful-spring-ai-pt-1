@@ -1,6 +1,7 @@
 package com.example.agents;
 
 import org.junit.jupiter.api.Test;
+import org.springaicommunity.agent.tools.SkillsTool;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.ChatClientRequest;
 import org.springframework.ai.chat.client.ChatClientResponse;
@@ -16,9 +17,9 @@ import org.springframework.ai.vectorstore.SimpleVectorStore;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.io.ClassPathResource;
 
 import java.util.List;
-
 
 record DogSearchResult(int dogId, String name) {
 }
@@ -26,6 +27,32 @@ record DogSearchResult(int dogId, String name) {
 @SpringBootTest
 class AgentsApplicationTests {
 
+    @Test
+    void skillsStructuredOutput(@Autowired ChatClient.Builder builder) {
+        var skillTool = SkillsTool.builder()
+                .addSkillsResource(new ClassPathResource("/META-INF/skills"))
+                .build();
+        var cc = builder.defaultTools(skillTool).build();
+        var entity = cc
+                .prompt("how do i beat a mill deck?")
+                .call()
+                .entity(Strategy.class);
+        IO.println(entity);
+        for (var b : entity.bullets())
+            IO.println(b);
+    }
+
+    record Strategy(String[] bullets) {
+    }
+
+    @Test
+    void skills(@Autowired ChatClient.Builder builder) {
+        var skillTool = SkillsTool.builder()
+                .addSkillsResource(new ClassPathResource("/META-INF/skills"))
+                .build();
+        var cc = builder.defaultTools(skillTool).build();
+        IO.println(cc.prompt("will cats make my wifi faster?").call().content());
+    }
 
     // retrieval augmented generation
     @Test
@@ -102,6 +129,7 @@ class AgentsApplicationTests {
     @Test
     void joke(@Autowired ChatModel chatModel, @Autowired ChatClient.Builder builder) {
 
+//        var ccWithCustomChatModel = ChatClient.builder(chatModel).build();
         var cc = builder
                 .defaultSystem("""
                         you're a comedian from the bronx that for some reason always incoprporates MCU and comics references 
